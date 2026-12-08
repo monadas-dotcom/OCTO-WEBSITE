@@ -106,7 +106,8 @@ export const tunnelCards: [string, string, string, 'cover' | 'health' | 'money' 
   ['Claim form', 'Hospital papers', 'Who do I call?', 'health'],
   ['Income tax', 'Form 16', 'File by July', 'money'],
 ];
-export const tunnelLead = ['A little more help looking after your household.', 'A little more peace of mind for you.'];
+// The first opens the tunnel; the second waits halfway down it, before Octo.
+export const tunnelLead = ['Peace of mind…', 'Just a tap away!'];
 
 /* 04 · Octo takes over and introduces himself */
 export const selfIntro: { clip: ClipName; line: string; sub?: string }[] = [
@@ -121,7 +122,7 @@ export const picture: { clip: ClipName; name: string; body: string }[] = [
   { clip: 'care', name: 'Family', body: 'Who’s in the household, their ages, and your parents’ health cover.' },
   { clip: 'mechanic', name: 'Vehicles', body: 'Each car and bike, with its insurance, PUCC and FASTag.' },
   { clip: 'idea', name: 'Money', body: 'Household finances, investments and the yearly bills.' },
-  { clip: 'policy', name: 'Existing coverage', body: 'Every policy you hold, from ACKO or another insurer.' },
+  { clip: 'policy', name: 'Insurance coverage', body: 'Every policy you hold, from ACKO or another insurer.' },
   { clip: 'travel', name: 'Goals', body: 'What you’re planning for, so cover keeps up with life.' },
 ];
 export const pictureVerdict = [
@@ -211,7 +212,7 @@ export const sidePages = [
 /* 10 · Where this goes: ACKO’s three goals */
 export const stages: [string, string, string][] = [
   ['Protection', 'Today', 'Family health, car and personal insurance: buying, renewing and advising.'],
-  ['Preservation', 'Next', 'Bills, property tax and other once-a-year items, so all 8 to 9 are handled on time.'],
-  ['Prosperity', 'Later', 'Making the household’s yearly ₹50,000 to ₹1 lakh go further. Then investments.'],
+  ['Preservation', 'Next', 'Bills, property tax and other once-a-year items, so everything’s handled on time.'],
+  ['Prosperity', 'Later', 'Helping your household’s money go further. First the yearly bills, then savings and investments.'],
 ];
 export const stagesNote = 'Insurance first. Octo is not an open aggregator and doesn’t send you to other insurers.';

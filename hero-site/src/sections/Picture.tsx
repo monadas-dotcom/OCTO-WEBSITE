@@ -14,7 +14,7 @@ export function Picture() {
           Your household,<br /><span className="text-gradient">seen as a whole.</span>
         </h2>
         <p className={`mx-auto mt-6 max-w-2xl ${LEAD}`}>
-          Octo puts together your family, vehicles, money, existing coverage and goals, so nothing is handled on its own.
+          Octo puts together your family, vehicles, money, insurance coverage and goals, so nothing is handled on its own.
         </p>
       </Reveal>
 
@@ -40,7 +40,7 @@ export function Picture() {
 
       {/* What the whole picture lets Octo tell you. */}
       <Reveal className="ring-gradient card mx-auto mt-16 max-w-3xl p-8 md:p-12">
-        <p className="text-[17px] font-semibold"><span className="text-gradient">Octo, this week</span></p>
+        <p className="text-[17px] font-semibold"><span className="text-gradient">Your household at a glance</span></p>
         <p className="mt-3 text-[clamp(1.8rem,3.4vw,2.8rem)] font-semibold leading-[1.08] tracking-[-0.035em]">What needs attention, and what can wait.</p>
         <ul className="mt-8 divide-y divide-line">
           {pictureVerdict.map(([tag, item]) => (

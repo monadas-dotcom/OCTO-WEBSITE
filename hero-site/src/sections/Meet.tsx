@@ -55,13 +55,15 @@ export function Meet() {
   });
 
   // The opening line fades as the flight starts.
-  // The opening lines arrive one after the other, then both lift away
-  // as the flight starts.
+  // "Peace of mind…" opens the section and lifts away as the flight starts.
+  // "Just a tap away!" waits halfway down the tunnel and clears just before
+  // Octo comes out of the dark.
   const leadOpacity = useTransform(p, (v) => clamp((LEAD + 0.03 - v) / 0.04));
   const leadScale = useTransform(p, (v) => 1 + clamp((v - LEAD + 0.02) / 0.05) * 0.25);
-  const line2Opacity = useTransform(p, (v) => clamp((v - 0.04) / 0.03));
-  const line2Y = useTransform(p, (v) => `${(1 - clamp((v - 0.04) / 0.03)) * 0.35}em`);
-  const hintOpacity = useTransform(p, (v) => clamp((0.04 - v) / 0.02));
+  const hintOpacity = useTransform(p, (v) => clamp((0.06 - v) / 0.03));
+  const L2 = [0.3, 0.34, 0.44, 0.49]; // in, held, out
+  const line2Opacity = useTransform(p, (v) => Math.min(clamp((v - L2[0]) / (L2[1] - L2[0])), clamp((L2[3] - v) / (L2[3] - L2[2]))));
+  const line2Scale = useTransform(p, (v) => 0.86 + clamp((v - L2[0]) / (L2[3] - L2[0])) * 0.3);
 
   // Octo rides at the far end and arrives exactly when the flight ends.
   const octoZ = useTransform(cam, (c) => c - DEPTH);
@@ -116,11 +118,18 @@ export function Meet() {
         {!reduce && (
           <motion.p
             style={{ opacity: leadOpacity, scale: leadScale }}
-            className="absolute inset-x-0 top-1/2 z-10 mx-auto max-w-5xl -translate-y-1/2 px-5 text-center text-[clamp(2rem,4.4vw,4.4rem)] font-semibold leading-[1.06] tracking-[-0.045em]"
+            className="absolute inset-x-0 top-1/2 z-10 mx-auto max-w-5xl -translate-y-1/2 px-5 text-center text-[clamp(2.4rem,6.4vw,6rem)] font-semibold leading-[1.02] tracking-[-0.045em]"
           >
-            <span className="block">{tunnelLead[0]}</span>
-            <motion.span style={{ opacity: line2Opacity, y: line2Y }} className="text-gradient block">{tunnelLead[1]}</motion.span>
+            {tunnelLead[0]}
             <motion.span style={{ opacity: hintOpacity }} className="mt-6 block text-[15px] font-medium tracking-normal text-muted">Keep scrolling</motion.span>
+          </motion.p>
+        )}
+        {!reduce && (
+          <motion.p
+            style={{ opacity: line2Opacity, scale: line2Scale }}
+            className="absolute inset-x-0 top-1/2 z-10 mx-auto max-w-5xl -translate-y-1/2 px-5 text-center text-[clamp(2.4rem,6.4vw,6rem)] font-semibold leading-[1.02] tracking-[-0.045em]"
+          >
+            <span className="text-gradient">{tunnelLead[1]}</span>
           </motion.p>
         )}
 
