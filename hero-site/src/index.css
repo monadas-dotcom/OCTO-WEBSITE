@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Euclid"; src: url("@assets/fonts/euclid_circular_b/EuclidCircularB-Light-WebXL.ttf"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Euclid"; src: url("@assets/fonts/euclid_circular_b/EuclidCircularB-Regular-WebXL.ttf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Euclid"; src: url("@assets/fonts/euclid_circular_b/EuclidCircularB-Medium-WebXL.ttf"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Euclid"; src: url("@assets/fonts/euclid_circular_b/EuclidCircularB-Semibold-WebXL.ttf"); font-weight: 600; font-display: swap; }
+
+/* One quiet palette: paper, ink and a warm grey. Octo brings the colour. */
+@theme {
+  --color-paper: #f5f2ec;
+  --color-paper-2: #ece8e0;
+  --color-ink: #151413;
+  --color-muted: #77726a;
+  --color-line: rgb(21 20 19 / 0.09);
+  --font-sans: "Euclid", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --animate-marquee: marquee var(--duration, 40s) linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+}
+
+html { background: var(--color-paper); color: var(--color-ink); scroll-behavior: smooth; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: var(--color-ink); color: var(--color-paper); }
+
+/* Film grain keeps the flat paper from looking digital. */
+.grain::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
