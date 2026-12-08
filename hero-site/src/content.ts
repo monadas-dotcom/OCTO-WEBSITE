@@ -109,14 +109,6 @@ export const tunnelCards: [string, string, string, 'cover' | 'health' | 'money' 
 // The first opens the tunnel; the second waits halfway down it, before Octo.
 export const tunnelLead = ['Peace of mind…', 'Just a tap away!'];
 
-/* 04 · Octo takes over and introduces himself */
-export const selfIntro: { clip: ClipName; line: string; sub?: string }[] = [
-  { clip: 'talk', line: 'Hi. I’m Octo.', sub: 'Your AI protection companion from ACKO.' },
-  { clip: 'idea', line: 'I understand your household as a whole.', sub: 'Your family, vehicles, money, insurance coverage, and more.' },
-  { clip: 'policy', line: 'I tell you what needs attention, and what can wait.' },
-  { clip: 'hug', line: 'When you say go, I get it done.', sub: 'Nothing happens without your OK.' },
-];
-
 /* 05 · The whole picture: what Octo understands about a household */
 export const picture: { clip: ClipName; name: string; body: string }[] = [
   { clip: 'care', name: 'Family', body: 'Who’s in the household, their ages, and your parents’ health cover.' },
@@ -134,7 +126,7 @@ export const pictureVerdict = [
 /* 05 · The four jobs */
 export const jobs: { clip: ClipName; n: string; name: string; title: string; body: string; points: string[] }[] = [
   {
-    clip: 'policy', n: '01', name: 'Advise', title: 'Knows what you hold, and what you’re missing.',
+    clip: 'policy', n: '01', name: 'Advise', title: 'Understands you, and the risks you face.',
     body: 'Reads the fine print of every policy your household holds, finds the gaps, and says what to continue or change.',
     points: ['Upload policies, bills and documents', 'Bring a policy from another insurer to check', 'Compare options before you renew', 'Make sense of old LIC policies'],
   },
@@ -212,7 +204,7 @@ export const sidePages = [
 /* 10 · Where this goes: ACKO’s three goals */
 export const stages: [string, string, string][] = [
   ['Protection', 'Today', 'Family health, car and personal insurance: buying, renewing and advising.'],
-  ['Preservation', 'Next', 'Bills, property tax and other once-a-year items, so everything’s handled on time.'],
-  ['Prosperity', 'Later', 'Helping your household’s money go further. First the yearly bills, then savings and investments.'],
+  ['Preservation', 'Coming soon', 'Bills, property tax and other once-a-year items, so everything’s handled on time.'],
+  ['Prosperity', 'On the horizon', 'Helping your household’s money go further. First the yearly bills, then savings and investments.'],
 ];
 export const stagesNote = 'Insurance first. Octo is not an open aggregator and doesn’t send you to other insurers.';

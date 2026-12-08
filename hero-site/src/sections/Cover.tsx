@@ -12,15 +12,6 @@ export function Cover() {
     <section id="top" aria-labelledby="top-h" className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-24 text-center">
       <div className="aurora" aria-hidden />
 
-      <motion.p
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2, duration: 0.8 }}
-        className="mb-8 text-[15px] font-semibold text-muted md:text-[17px]"
-      >
-        ACKO · ACKATHON 2026
-      </motion.p>
-
       <h1 id="top-h" aria-label={hero.title.replace(/[[\]\n]/g, ' ').replace(/\s+/g, ' ')} className="text-[clamp(2.6rem,7vw,7.4rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
         {/* A \n in the title is a line break. */}
         {before.trim().split('\n').map((ln, i, all) => (

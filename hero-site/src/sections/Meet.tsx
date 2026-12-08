@@ -4,24 +4,29 @@ import {
 } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { clips } from '../clips';
-import { selfIntro, tunnelCards, tunnelLead } from '../content';
-import { CutReveal, Kicker } from '../components/Slide';
+import { tunnelCards, tunnelLead } from '../content';
 
 // Octo's entrance, after the 21st.dev "Perspective Tunnel Hero" pattern
 // (MIT): a 3D fly-through where cards burst out of a golden-angle tunnel
 // toward the camera as you scroll. Here the cards are the household's own
 // paperwork, every renewal notice, lab report and bill, and they rush past
-// you until the tunnel empties and Octo is waiting at the end of it. Then he
-// introduces himself, one line per stretch of scrolling.
+// you until the tunnel empties and Octo is waiting at the end of it.
+// He arrives like a film poster: a flash, a bounce, and his name rising
+// behind him in giant grey letters. Then it's all about him.
 
 const GAP = 520; // depth between cards, px
 const N = tunnelCards.length;
 const DEPTH = (N + 2) * GAP + 600; // how far the camera travels: past the last card, to Octo
 const LEAD = 0.12; // the opening lines own the first stretch of scrolling
-const FLY = 0.66; // the flight ends here; Octo then talks
+const FLY = 0.66; // the flight ends here; the reveal follows
+// After he lands, he runs through a few moods as you keep scrolling.
+const MOODS: { at: number; clip: keyof typeof clips }[] = [
+  { at: 0, clip: 'celebrate' }, { at: 0.75, clip: 'talk' }, { at: 0.83, clip: 'idea' }, { at: 0.91, clip: 'hug' },
+];
 const GOLDEN = (137.508 * Math.PI) / 180;
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const ease = (t: number) => t * t * (3 - 2 * t); // smoothstep: eases in and out of the flight
+const seg = (v: number, a: number, b: number) => clamp((v - a) / (b - a));
 
 // One colour per kind of paper, so the stream reads as a whole household.
 const kinds = {
@@ -43,16 +48,13 @@ export function Meet() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { w, h } = useViewport();
-  const wide = w >= 1024; // side by side only when there's room; stacked below
+  const wide = w >= 1024; // he grows more where there's room
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
   const cam = useTransform(p, (v) => ease(clamp((v - LEAD) / (FLY - LEAD))) * DEPTH);
-  const [line, setLine] = useState(0);
-  const [arrived, setArrived] = useState(false);
-  useMotionValueEvent(p, 'change', (v) => {
-    setArrived(v > FLY - 0.01);
-    setLine(Math.min(selfIntro.length - 1, Math.max(0, Math.floor(((v - FLY) / (1 - FLY)) * selfIntro.length))));
-  });
+  // Which mood he's in.
+  const [mood, setMood] = useState(0);
+  useMotionValueEvent(p, 'change', (v) => setMood(MOODS.filter((m) => v >= m.at).length - 1));
 
   // The opening line fades as the flight starts.
   // "Peace of mind…" opens the section and lifts away as the flight starts.
@@ -69,9 +71,12 @@ export function Meet() {
   const octoZ = useTransform(cam, (c) => c - DEPTH);
   // He only comes out of the dark in the last stretch of the flight.
   const octoOpacity = useTransform(p, (v) => clamp((v - FLY * 0.62) / (FLY * 0.28)));
-  const settle = (v: number) => clamp((v - FLY) / 0.06);
-  const octoX = useTransform(p, (v) => (wide ? -w * 0.2 * settle(v) : 0));
-  const octoY = useTransform(p, (v) => (wide ? 0 : -h * 0.16 * settle(v)));
+  // A bounce as he lands, and a flash of light behind him.
+  // He also grows to take the stage in front of his name.
+  const big = wide ? 1.45 : 1.25;
+  const pop = useTransform(p, (v) => (1 + (big - 1) * ease(seg(v, FLY - 0.01, FLY + 0.04))) * (1 + 0.12 * Math.sin(Math.PI * seg(v, FLY - 0.01, FLY + 0.035))));
+  const flash = useTransform(p, (v) => 0.75 * Math.sin(Math.PI * seg(v, FLY - 0.02, FLY + 0.025)));
+  const rays = useTransform(p, (v) => (reduce ? 0.7 : seg(v, FLY - 0.01, FLY + 0.04) * 0.7));
 
   // He leans toward the cursor.
   const mx = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
@@ -85,11 +90,11 @@ export function Meet() {
     return () => removeEventListener('pointermove', move);
   }, [mx, my]);
 
-  // Fetch his other moods early so each line swaps instantly.
-  useEffect(() => { selfIntro.forEach((s) => { new Image().src = clips[s.clip]; }); }, []);
+  // Fetch his other moods early so each one swaps instantly.
+  useEffect(() => { MOODS.forEach((m) => { new Image().src = clips[m.clip]; }); }, []);
 
-  const say = selfIntro[line];
-  const showText = reduce || arrived;
+  // He celebrates as he lands, then moves through his moods.
+  const clip = MOODS[reduce ? 1 : mood].clip;
 
   return (
     <section
@@ -97,9 +102,9 @@ export function Meet() {
       ref={ref}
       aria-labelledby="meet-h"
       className="relative"
-      style={{ height: reduce ? '100svh' : `${selfIntro.length * 80 + 400}vh` }}
+      style={{ height: reduce ? '100svh' : '820vh' }}
     >
-      <h2 id="meet-h" className="sr-only">Meet Octo. {selfIntro.map((s) => `${s.line} ${s.sub ?? ''}`).join(' ')}</h2>
+      <h2 id="meet-h" className="sr-only">Meet Octo.</h2>
 
       <div className="sticky top-0 isolate h-[100svh] overflow-hidden bg-[image:var(--stage)]" aria-hidden>
         <div className="aurora" />
@@ -133,18 +138,30 @@ export function Meet() {
           </motion.p>
         )}
 
+        {/* Rays turning slowly behind him once he lands. */}
+        <motion.div style={{ opacity: rays }} className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="h-[160vmax] w-[160vmax] shrink-0 animate-[spin_60s_linear_infinite] rounded-full bg-[repeating-conic-gradient(from_0deg,var(--glow-a)_0deg_5deg,transparent_5deg_18deg)] opacity-40 [mask-image:radial-gradient(circle,black_8%,transparent_55%)] motion-reduce:animate-none" />
+        </motion.div>
+
+        {/* His name, rising behind him in giant grey letters. */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <p className="flex select-none text-[clamp(8rem,31vw,32rem)] font-bold leading-[0.8] tracking-[-0.07em]">
+            {'OCTO'.split('').map((ch, i) => <Letter key={i} ch={ch} i={i} p={p} reduce={!!reduce} />)}
+          </p>
+        </div>
+
         {/* Octo, waiting at the end of the tunnel. */}
         <div className="absolute inset-0" style={{ perspective: 900 }}>
           <motion.div
-            style={reduce ? { x: wide ? -w * 0.2 : 0, y: wide ? 0 : -h * 0.16 } : { z: octoZ, x: octoX, y: octoY, opacity: octoOpacity }}
+            style={reduce ? { scale: big } : { z: octoZ, opacity: octoOpacity, scale: pop }}
             className="absolute left-1/2 top-1/2 -ml-[min(23vh,36vw)] -mt-[min(23vh,36vw)] h-[min(46vh,72vw)] w-[min(46vh,72vw)]"
           >
             <div className="glow inset-[-18%]" />
             <motion.div style={{ x: leanX, y: leanY, rotate: leanR }} className="relative h-full w-full animate-float">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.img
-                  key={say.clip}
-                  src={clips[say.clip]}
+                  key={clip}
+                  src={clips[clip]}
                   alt=""
                   draggable={false}
                   initial={{ opacity: 0, scale: 0.9, filter: 'blur(8px)' }}
@@ -158,46 +175,23 @@ export function Meet() {
           </motion.div>
         </div>
 
-        {/* What he says, once he has arrived. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-[8vh] px-5 lg:inset-y-0 lg:left-1/2 lg:flex lg:items-center lg:px-0 lg:pr-[6vw]">
-          <AnimatePresence>
-            {showText && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.5 }}
-                className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left"
-              >
-                <Kicker id="meet" />
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={line}
-                    initial={{ opacity: 0, y: 26, filter: 'blur(8px)' }}
-                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    exit={{ opacity: 0, y: -26, filter: 'blur(8px)' }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <p className={`font-semibold leading-[1.02] tracking-[-0.045em] ${line === 0 ? 'text-[clamp(3rem,7.4vw,7rem)]' : 'text-[clamp(1.9rem,3.6vw,3.4rem)]'}`}>
-                      {line === 0 ? (
-                        <><CutReveal text="Hi. I’m" /> <span className="text-gradient">Octo.</span></>
-                      ) : say.line}
-                    </p>
-                    {say.sub && <p className="mt-5 text-[18px] font-medium leading-snug text-muted md:text-[22px]">{say.sub}</p>}
-                  </motion.div>
-                </AnimatePresence>
-                <div className="mt-8 flex justify-center gap-2 lg:justify-start">
-                  {selfIntro.map((_, i) => (
-                    <span key={i} className={`h-1 rounded-full transition-all duration-500 ${i === line ? 'w-8 bg-ink' : 'w-3 bg-ink/20'}`} />
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+        {/* The flash as he lands. */}
+        {!reduce && (
+          <motion.div style={{ opacity: flash }} className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,white_0%,rgb(255_255_255/0.6)_25%,transparent_65%)] mix-blend-screen" />
+        )}
+
       </div>
     </section>
   );
+}
+
+// One letter of his name, rising from below in turn.
+function Letter({ ch, i, p, reduce }: { ch: string; i: number; p: MotionValue<number>; reduce: boolean }) {
+  const t = useTransform(p, (v) => (reduce ? 1 : seg(v, FLY + 0.005 + i * 0.012, FLY + 0.045 + i * 0.012)));
+  const y = useTransform(t, (k) => `${(1 - k) * 70}%`);
+  const opacity = useTransform(t, (k) => k);
+  const rotate = useTransform(t, (k) => (1 - k) * (i % 2 ? 8 : -8));
+  return <motion.span style={{ y, opacity, rotate }} className="inline-block text-ink/[0.13]">{ch}</motion.span>;
 }
 
 // One piece of household paper on the golden-angle spiral.
