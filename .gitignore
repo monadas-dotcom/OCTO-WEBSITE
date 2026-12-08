@@ -1,3 +1,7 @@
 .DS_Store
 # Licensed font: local fallback only, never committed
 assets/fonts/
+# Local secrets: never committed
+.env
+.env.*
+!.env.example
