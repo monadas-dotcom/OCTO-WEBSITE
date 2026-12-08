@@ -5,3 +5,6 @@ assets/fonts/
 .env
 .env.*
 !.env.example
+
+# Licensed font downloads: never committed
+Web-Fonts/
