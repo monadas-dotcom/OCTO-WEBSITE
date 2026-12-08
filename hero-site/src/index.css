@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+/* ACKO's typeface, Euclid Circular B. It's licensed, so the files are never
+   bundled or committed: a copy installed on the device is used first, then
+   the hosted copy the original Octo site loads. */
+@font-face { font-family: "Euclid Circular B"; font-weight: 300; font-display: swap;
+  src: local("Euclid Circular B Light"), local("EuclidCircularB-Light"), url("https://pub-c050457d48794d5bb9ffc2b4649de2c1.r2.dev/Euclid%20Font/EuclidCircularB-Light.otf") format("opentype"); }
+@font-face { font-family: "Euclid Circular B"; font-weight: 400; font-display: swap;
+  src: local("Euclid Circular B Regular"), local("EuclidCircularB-Regular"), url("https://pub-c050457d48794d5bb9ffc2b4649de2c1.r2.dev/Euclid%20Font/EuclidCircularB-Regular.otf") format("opentype"); }
+@font-face { font-family: "Euclid Circular B"; font-weight: 500; font-display: swap;
+  src: local("Euclid Circular B Medium"), local("EuclidCircularB-Medium"), url("https://pub-c050457d48794d5bb9ffc2b4649de2c1.r2.dev/Euclid%20Font/EuclidCircularB-Medium.otf") format("opentype"); }
+@font-face { font-family: "Euclid Circular B"; font-weight: 600; font-display: swap;
+  src: local("Euclid Circular B SemiBold"), local("EuclidCircularB-SemiBold"), url("https://pub-c050457d48794d5bb9ffc2b4649de2c1.r2.dev/Euclid%20Font/EuclidCircularB-Semibold.otf") format("opentype"); }
+@font-face { font-family: "Euclid Circular B"; font-weight: 700; font-display: swap;
+  src: local("Euclid Circular B Bold"), local("EuclidCircularB-Bold"), url("https://pub-c050457d48794d5bb9ffc2b4649de2c1.r2.dev/Euclid%20Font/EuclidCircularB-Bold.otf") format("opentype"); }
+
 /* Dark and cinematic, like a Pro product page: black stage, white type,
    one grey. Colour comes only from Octo and his gradient. */
 @theme {
@@ -10,7 +24,7 @@
   --color-line: var(--line);
   --color-glass: var(--glass);
   --color-on-ink: var(--on-ink);
-  --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Geist", "Inter", system-ui, sans-serif;
+  --font-sans: "Euclid Circular B", "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Geist", "Inter", system-ui, sans-serif;
   --font-serif: var(--font-sans);
   --animate-marquee: marquee var(--duration, 40s) linear infinite;
   --animate-float: float 6s ease-in-out infinite;
