@@ -178,13 +178,12 @@ export const oneWeek = [
 ];
 
 /* 09 · Where ACKO stands apart: [topic, other agents, Octo] */
+// Compared on Octo's four jobs.
 export const compare: [string, string, string][] = [
-  ['Focus', 'General tasks for anyone', 'Your household’s insurance and yearly bills'],
-  ['Control', 'Controls sit deep in settings', 'Buys and renews only with your approval'],
-  ['Memory', 'Memory you can’t open', 'Policies, documents and due dates in one place'],
-  ['Interface', 'A chat box, or a character with no job', 'A character that shows its work'],
-  ['Access', 'US only, invite codes, or $30 to $100 a month', 'Inside the ACKO app, for Indian households'],
-  ['Language', 'English first', 'Indian English, Hindi, Malayalam, Tamil, Kannada, Hinglish'],
+  ['Advise', 'General answers, with no view of your policies', 'Reads every policy you hold and points out the gaps'],
+  ['Act', 'Runs tasks for you, with the controls deep in settings', 'Buys and renews cover that fits your budget, only with your OK'],
+  ['Advocate', 'Leaves you to deal with the insurer', 'Drafts the email, finds the right contact and follows up on claims'],
+  ['Remember', 'Memory you can’t open', 'Policies, documents and due dates for the whole household, in one place'],
 ];
 export const compareNote = 'Other agents: Grok Bot (xAI), Muse (Meta), Cue (Manus) and Dots (OpenAI), based on public information.';
 

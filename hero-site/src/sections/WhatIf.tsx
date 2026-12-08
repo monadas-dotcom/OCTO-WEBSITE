@@ -1,5 +1,6 @@
-import { motion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'motion/react';
 import { useRef } from 'react';
+import { tone } from '../sound';
 import { whatIfs } from '../content';
 import { Rich } from '../components/Slide';
 
@@ -8,6 +9,13 @@ import { Rich } from '../components/Slide';
 export function WhatIf() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  // A soft tick as each question lights up.
+  const lit = useRef(0);
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    const n = Math.min(whatIfs.length, Math.floor((v / 0.8) * whatIfs.length));
+    if (n > lit.current) tone('tick');
+    lit.current = n;
+  });
 
   return (
     <section id="whatif" ref={ref} aria-labelledby="whatif-h" className="relative" style={{ height: `${whatIfs.length * 70 + 60}vh` }}>

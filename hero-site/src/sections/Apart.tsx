@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { clips } from '../clips';
-import { compare, compareNote } from '../content';
+import { compare } from '../content';
 import { H, Kicker, Reveal } from '../components/Slide';
 
 // Where ACKO stands apart: a two-column comparison in the style of a
@@ -44,7 +44,6 @@ export function Apart() {
           </dl>
         </div>
       </div>
-      <p className="mt-5 text-center text-xs text-muted">{compareNote}</p>
     </section>
   );
 }

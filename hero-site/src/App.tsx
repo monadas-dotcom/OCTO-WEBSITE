@@ -3,16 +3,17 @@ import { WhyOctopus } from './sections/WhyOctopus';
 import { Problem } from './sections/Problem';
 import { WhatIf } from './sections/WhatIf';
 import { Meet } from './sections/Meet';
-import { Picture } from './sections/Picture';
-import { Jobs } from './sections/Jobs';
+// import { Picture } from './sections/Picture'; // hidden for now
+// import { Jobs } from './sections/Jobs'; // hidden for now
 import { Film } from './sections/Film';
 import { Face } from './sections/Face';
-import { Languages } from './sections/Languages';
+// import { Languages } from './sections/Languages'; // hidden for now
 import { Race } from './sections/Race';
 import { Apart } from './sections/Apart';
-import { Next } from './sections/Next';
+// import { Next } from './sections/Next'; // hidden for now
 import { Outro } from './sections/Outro';
-import { ThemeToggle } from './components/ThemeToggle';
+import { useThemeShortcut } from './theme';
+import { SoundToggle } from './components/SoundToggle';
 import { useEffect, useState } from 'react';
 
 import { sidePages } from './content';
@@ -32,6 +33,8 @@ const sideRender: Record<(typeof sidePages)[number]['hash'], () => ReactNode> = 
 // picture, the film, what he gets done, languages, where ACKO stands apart,
 // where this goes, and peace of mind.
 export default function App() {
+  // The theme switch is hidden; ⌘D (Ctrl+D) still toggles light and dark.
+  useThemeShortcut();
   // Every load starts at the hero: drop a leftover #section from the address
   // (a side page link is kept) and stop the browser restoring the old scroll.
   const [hash, setHash] = useState(() => {
@@ -77,7 +80,6 @@ export default function App() {
           </div>
           {sideRender[side.hash]()}
         </main>
-        <ThemeToggle />
       </div>
     );
   }
@@ -89,15 +91,15 @@ export default function App() {
         <Problem />
         <WhatIf />
         <Meet />
-        <Picture />
+        {/* <Picture /> hidden for now */}
         <Film />
-        <Jobs />
-        <Languages />
+        {/* <Jobs /> hidden for now */}
+        {/* <Languages /> hidden for now */}
         <Apart />
-        <Next />
+        {/* <Next /> hidden for now */}
         <Outro />
       </main>
-      <ThemeToggle />
+      <SoundToggle />
     </div>
   );
 }

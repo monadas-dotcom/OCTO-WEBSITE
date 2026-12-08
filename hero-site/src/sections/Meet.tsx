@@ -4,6 +4,7 @@ import {
 } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { clips } from '../clips';
+import { say, tone } from '../sound';
 import { tunnelCards, tunnelLead } from '../content';
 
 // Octo's entrance, after the 21st.dev "Perspective Tunnel Hero" pattern
@@ -54,7 +55,16 @@ export function Meet() {
   const cam = useTransform(p, (v) => ease(clamp((v - LEAD) / (FLY - LEAD))) * DEPTH);
   // Which mood he's in.
   const [mood, setMood] = useState(0);
-  useMotionValueEvent(p, 'change', (v) => setMood(MOODS.filter((m) => v >= m.at).length - 1));
+  const last = useRef(0);
+  useMotionValueEvent(p, 'change', (v) => {
+    setMood(MOODS.filter((m) => v >= m.at).length - 1);
+    // Sound, on the way down only: a rush of air into the tunnel, then a
+    // chime and his hello as he lands.
+    const was = last.current;
+    last.current = v;
+    if (was < LEAD && v >= LEAD) tone('whoosh');
+    if (was < FLY && v >= FLY) { tone('chime'); say('hi'); }
+  });
 
   // The opening line fades as the flight starts.
   // "Peace of mind…" opens the section and lifts away as the flight starts.

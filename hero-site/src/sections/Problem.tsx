@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { tone } from '../sound';
 import { problemBeats, tasks, worry } from '../content';
 import { Rich } from '../components/Slide';
 
@@ -24,6 +25,8 @@ export function Problem() {
     setLit(Math.min(tasks.length, 1 + Math.floor((screen / LIST) * tasks.length)));
     setBeat(screen < LIST ? 0 : Math.min(problemBeats.length + 1, 1 + Math.floor(screen - LIST)));
   });
+  // A soft tick each time a task or a line appears.
+  useEffect(() => { if (lit > 1 || beat > 0) tone('tick'); }, [lit, beat]);
   const dots = problemBeats.length + 2;
 
   return (
