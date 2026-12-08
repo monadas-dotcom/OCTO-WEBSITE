@@ -17,7 +17,8 @@ import { CutReveal, Kicker } from '../components/Slide';
 const GAP = 520; // depth between cards, px
 const N = tunnelCards.length;
 const DEPTH = (N + 2) * GAP + 600; // how far the camera travels: past the last card, to Octo
-const FLY = 0.62; // share of the scroll spent flying
+const LEAD = 0.12; // the opening lines own the first stretch of scrolling
+const FLY = 0.66; // the flight ends here; Octo then talks
 const GOLDEN = (137.508 * Math.PI) / 180;
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const ease = (t: number) => t * t * (3 - 2 * t); // smoothstep: eases in and out of the flight
@@ -45,7 +46,7 @@ export function Meet() {
   const wide = w >= 1024; // side by side only when there's room; stacked below
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
-  const cam = useTransform(p, (v) => ease(clamp(v / FLY)) * DEPTH);
+  const cam = useTransform(p, (v) => ease(clamp((v - LEAD) / (FLY - LEAD))) * DEPTH);
   const [line, setLine] = useState(0);
   const [arrived, setArrived] = useState(false);
   useMotionValueEvent(p, 'change', (v) => {
@@ -54,8 +55,13 @@ export function Meet() {
   });
 
   // The opening line fades as the flight starts.
-  const leadOpacity = useTransform(p, (v) => clamp((0.07 - v) / 0.05));
-  const leadScale = useTransform(p, (v) => 1 + clamp(v / 0.07) * 0.25);
+  // The opening lines arrive one after the other, then both lift away
+  // as the flight starts.
+  const leadOpacity = useTransform(p, (v) => clamp((LEAD + 0.03 - v) / 0.04));
+  const leadScale = useTransform(p, (v) => 1 + clamp((v - LEAD + 0.02) / 0.05) * 0.25);
+  const line2Opacity = useTransform(p, (v) => clamp((v - 0.04) / 0.03));
+  const line2Y = useTransform(p, (v) => `${(1 - clamp((v - 0.04) / 0.03)) * 0.35}em`);
+  const hintOpacity = useTransform(p, (v) => clamp((0.04 - v) / 0.02));
 
   // Octo rides at the far end and arrives exactly when the flight ends.
   const octoZ = useTransform(cam, (c) => c - DEPTH);
@@ -89,7 +95,7 @@ export function Meet() {
       ref={ref}
       aria-labelledby="meet-h"
       className="relative"
-      style={{ height: reduce ? '100svh' : `${selfIntro.length * 80 + 330}vh` }}
+      style={{ height: reduce ? '100svh' : `${selfIntro.length * 80 + 400}vh` }}
     >
       <h2 id="meet-h" className="sr-only">Meet Octo. {selfIntro.map((s) => `${s.line} ${s.sub ?? ''}`).join(' ')}</h2>
 
@@ -110,10 +116,11 @@ export function Meet() {
         {!reduce && (
           <motion.p
             style={{ opacity: leadOpacity, scale: leadScale }}
-            className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-5 text-center text-[clamp(2.4rem,6.4vw,6rem)] font-semibold leading-[1] tracking-[-0.05em]"
+            className="absolute inset-x-0 top-1/2 z-10 mx-auto max-w-5xl -translate-y-1/2 px-5 text-center text-[clamp(2rem,4.4vw,4.4rem)] font-semibold leading-[1.06] tracking-[-0.045em]"
           >
-            {tunnelLead}
-            <span className="mt-6 block text-[15px] font-medium tracking-normal text-muted">Keep scrolling</span>
+            <span className="block">{tunnelLead[0]}</span>
+            <motion.span style={{ opacity: line2Opacity, y: line2Y }} className="text-gradient block">{tunnelLead[1]}</motion.span>
+            <motion.span style={{ opacity: hintOpacity }} className="mt-6 block text-[15px] font-medium tracking-normal text-muted">Keep scrolling</motion.span>
           </motion.p>
         )}
 

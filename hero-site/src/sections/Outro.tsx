@@ -14,9 +14,6 @@ export function Outro() {
   return (
     <section id="talk" ref={ref} aria-labelledby="talk-h" className="relative isolate overflow-hidden px-5 pt-[18vh] text-center">
       <div className="aurora" aria-hidden />
-      <p className="mx-auto mb-10 max-w-2xl text-[clamp(1.25rem,2.2vw,1.75rem)] font-medium leading-[1.3] tracking-[-0.02em] text-muted">
-        {close.peace[0]}<br />{close.peace[1]}
-      </p>
       <h2 id="talk-h" className="mx-auto max-w-5xl text-[clamp(3.2rem,10vw,9.5rem)] font-semibold leading-[0.92] tracking-[-0.055em]">
         {close.title[0]}<br /><span className="text-gradient">{close.title[1]}</span>
       </h2>

@@ -29,7 +29,7 @@ const sideRender: Record<(typeof sidePages)[number]['hash'], () => ReactNode> = 
 // The intro deck follows the positioning, top to bottom: the problem (how
 // much of the household we handle on our own), the quiet worry, three "what
 // if" questions, Octo takes over and introduces himself, the whole household
-// picture, what he gets done, the film, languages, where ACKO stands apart,
+// picture, the film, what he gets done, languages, where ACKO stands apart,
 // where this goes, and peace of mind.
 export default function App() {
   // Every load starts at the hero: drop a leftover #section from the address
@@ -90,8 +90,8 @@ export default function App() {
         <WhatIf />
         <Meet />
         <Picture />
-        <Jobs />
         <Film />
+        <Jobs />
         <Languages />
         <Apart />
         <Next />

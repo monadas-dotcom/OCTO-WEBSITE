@@ -21,8 +21,14 @@ export function Cover() {
         ACKO · ACKATHON 2026
       </motion.p>
 
-      <h1 id="top-h" className="max-w-6xl text-[clamp(2.8rem,7.6vw,7.4rem)] font-semibold leading-[1] tracking-[-0.05em]">
-        <BlurText text={before.trim()} delay={0.35} step={0.05} />{' '}
+      <h1 id="top-h" aria-label={hero.title.replace(/[[\]\n]/g, ' ').replace(/\s+/g, ' ')} className="text-[clamp(2.6rem,7vw,7.4rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
+        {/* A \n in the title is a line break. */}
+        {before.trim().split('\n').map((ln, i, all) => (
+          <span key={i} className="md:whitespace-nowrap">
+            <BlurText text={ln.trim()} delay={0.35 + i * 0.3} step={0.05} />
+            {i < all.length - 1 && <br />}
+          </span>
+        ))}{' '}
         <motion.span
           className="text-gradient inline-block"
           initial={{ opacity: 0, y: '0.3em', filter: 'blur(14px)' }}

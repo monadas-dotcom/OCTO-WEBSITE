@@ -14,7 +14,7 @@ export function Picture() {
           Your household,<br /><span className="text-gradient">seen as a whole.</span>
         </h2>
         <p className={`mx-auto mt-6 max-w-2xl ${LEAD}`}>
-          Octo puts together your family, vehicles, money, existing cover and goals, so nothing is handled on its own.
+          Octo puts together your family, vehicles, money, existing coverage and goals, so nothing is handled on its own.
         </p>
       </Reveal>
 

@@ -47,7 +47,7 @@ export const octopusNote = 'Octopus facts from public natural history sources. N
 /* 01 · The hero: the problem statement, and nothing else. Octo isn't named
    until the problem has been told in full. */
 export const hero = {
-  title: 'When it comes to our households, there’s so much we do [on our own.]',
+  title: 'For our households,\nwe do so much [on our own.]',
 };
 
 /* 02 · The problem. First the jobs we carry alone, which stack up one by one
@@ -65,7 +65,7 @@ export const problemBeats = [
 // The quiet worry, said in the household's own words.
 export const worry = {
   lead: 'And in the back of our minds, there’s a quiet worry.',
-  quote: 'I hope everything’s in place.',
+  quote: 'Did I miss something important?',
 };
 export const yearly = ['Health insurance', 'Car insurance', 'Life insurance', 'Property tax', 'PUCC', 'FASTag', 'Health checkup', 'Rent agreement'];
 export const yearlyStat = ['₹50,000 to ₹60,000', 'a year for a typical household, across 8 to 9 once-a-year tasks. Up to ₹1 lakh for some.'];
@@ -106,7 +106,7 @@ export const tunnelCards: [string, string, string, 'cover' | 'health' | 'money' 
   ['Claim form', 'Hospital papers', 'Who do I call?', 'health'],
   ['Income tax', 'Form 16', 'File by July', 'money'],
 ];
-export const tunnelLead = 'Everything your household runs on.';
+export const tunnelLead = ['A little more help looking after your household.', 'A little more peace of mind for you.'];
 
 /* 04 · Octo takes over and introduces himself */
 export const selfIntro: { clip: ClipName; line: string; sub?: string }[] = [
@@ -121,7 +121,7 @@ export const picture: { clip: ClipName; name: string; body: string }[] = [
   { clip: 'care', name: 'Family', body: 'Who’s in the household, their ages, and your parents’ health cover.' },
   { clip: 'mechanic', name: 'Vehicles', body: 'Each car and bike, with its insurance, PUCC and FASTag.' },
   { clip: 'idea', name: 'Money', body: 'Household finances, investments and the yearly bills.' },
-  { clip: 'policy', name: 'Existing cover', body: 'Every policy you hold, from ACKO or another insurer.' },
+  { clip: 'policy', name: 'Existing coverage', body: 'Every policy you hold, from ACKO or another insurer.' },
   { clip: 'travel', name: 'Goals', body: 'What you’re planning for, so cover keeps up with life.' },
 ];
 export const pictureVerdict = [
@@ -195,9 +195,8 @@ export const compare: [string, string, string][] = [
 ];
 export const compareNote = 'Other agents: Grok Bot (xAI), Muse (Meta), Cue (Manus) and Dots (OpenAI), based on public information.';
 
-/* The close: peace of mind, then the invitation to talk */
+/* The close: the invitation to talk. (Peace of mind opens the tunnel.) */
 export const close = {
-  peace: ['A little more help looking after everything.', 'A little more peace of mind for you.'],
   title: ['Say hey', 'to Octo!'],
   lead: 'Open the ACKO app and tap on the mic icon to start talking!',
 };
