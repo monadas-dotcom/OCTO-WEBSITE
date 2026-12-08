@@ -47,7 +47,7 @@ export const octopusNote = 'Octopus facts from public natural history sources. N
 /* 01 · The hero: the problem statement, and nothing else. Octo isn't named
    until the problem has been told in full. */
 export const hero = {
-  title: 'For our households,\nwe do so much [on our own.]',
+  title: 'We do so much to look after our households.\nMost of it, [on our own.]',
 };
 
 /* 02 · The problem. First the jobs we carry alone, which stack up one by one
@@ -59,12 +59,12 @@ export const tasks = [
   'Figuring out what to do when [something goes wrong.]',
 ];
 export const problemBeats = [
-  'We deal with each thing [as it comes up.]',
-  'Without anyone helping us to see [the whole picture.]',
+  'We deal with each of these as they come up. [One by one.]',
+  'But there’s no one helping us keep track or see [the whole picture.]',
 ];
 // The quiet worry, said in the household's own words.
 export const worry = {
-  lead: 'And in the back of our minds, there’s a quiet worry.',
+  lead: 'So, in the back of our minds, we quietly worry:',
   quote: 'Did I miss something important?',
 };
 export const yearly = ['Health insurance', 'Car insurance', 'Life insurance', 'Property tax', 'PUCC', 'FASTag', 'Health checkup', 'Rent agreement'];
@@ -82,8 +82,8 @@ export const gap = {
 /* 03 · What if: the three questions that lead to Octo */
 export const whatIfs = [
   'What if we didn’t have to figure it all out [alone?]',
-  'What if someone had a full picture of [our household?]',
-  'What if they could tell us what to do next,\n[and get it done?]',
+  'What if there was someone to give us [a full picture?]',
+  'What if they could also help us [get things done?]',
 ];
 
 /* 04 · The tunnel: everything a household runs on flies past, and Octo

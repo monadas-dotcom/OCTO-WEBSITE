@@ -66,7 +66,7 @@ export function Problem() {
                     ))}
                   </div>
                 ) : beat <= problemBeats.length ? (
-                  <p className="text-center text-[clamp(2.4rem,6vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
+                  <p className="mx-auto max-w-[19ch] text-balance text-center text-[clamp(2.2rem,5.2vw,5rem)] font-semibold leading-[1.06] tracking-[-0.05em]">
                     <Rich text={problemBeats[beat - 1]} />
                   </p>
                 ) : (

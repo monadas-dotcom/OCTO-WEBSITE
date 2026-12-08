@@ -12,10 +12,10 @@ export function Cover() {
     <section id="top" aria-labelledby="top-h" className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-24 text-center">
       <div className="aurora" aria-hidden />
 
-      <h1 id="top-h" aria-label={hero.title.replace(/[[\]\n]/g, ' ').replace(/\s+/g, ' ')} className="text-[clamp(2.6rem,7vw,7.4rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
+      <h1 id="top-h" aria-label={hero.title.replace(/[[\]\n]/g, ' ').replace(/\s+/g, ' ')} className="text-[clamp(2.95rem,calc(4.2vw+12px),5.75rem)] font-semibold leading-[1.08] tracking-[-0.05em] text-balance">
         {/* A \n in the title is a line break. */}
         {before.trim().split('\n').map((ln, i, all) => (
-          <span key={i} className="md:whitespace-nowrap">
+          <span key={i} className="min-[1400px]:whitespace-nowrap">
             <BlurText text={ln.trim()} delay={0.35 + i * 0.3} step={0.05} />
             {i < all.length - 1 && <br />}
           </span>
