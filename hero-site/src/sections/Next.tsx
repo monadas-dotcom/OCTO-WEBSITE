@@ -8,7 +8,7 @@ export function Next() {
       <Reveal className="text-center">
         <Kicker id="next" center />
         <h2 id="next-h" className={H}>
-          Insurance first.<br /><span className="text-gradient">Then the whole year.</span>
+          Insurance first.<br /><span className="text-gradient">Then your finances.</span>
         </h2>
       </Reveal>
       <div className="mt-16 grid gap-5 md:grid-cols-3">

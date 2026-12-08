@@ -1,12 +1,13 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { useRef, useState } from 'react';
-import { gap, pains, problemBeats, tasks, worry, yearlyStat } from '../content';
-import { H, LEAD, Reveal, Rich } from '../components/Slide';
+import { problemBeats, tasks, worry } from '../content';
+import { Rich } from '../components/Slide';
 
 // The problem, pinned. First the jobs we carry alone stack up one by one,
 // then two lines from the story, then the quiet worry in the household's own
-// words. Then the cost, what goes wrong and the missing agent, as normal
-// scrolling content. Octo is still nowhere to be seen.
+// words. Octo is still nowhere to be seen. (The yearly cost, the pains and
+// "Digital customers have no agent" are hidden for now; their words stay in
+// content.ts.)
 //
 // The pinned part is measured in screens: the task list gets two, every
 // line after it one.
@@ -67,7 +68,7 @@ export function Problem() {
                   </p>
                 ) : (
                   <div className="text-center">
-                    <p className={LEAD}>{worry.lead}</p>
+                    <p className="text-[clamp(1.6rem,3.2vw,2.8rem)] font-medium leading-[1.2] tracking-[-0.025em] text-muted">{worry.lead}</p>
                     <p className="mt-8 text-[clamp(2.8rem,7.6vw,7.4rem)] font-semibold italic leading-[1] tracking-[-0.05em] text-ink/80">
                       “{worry.quote}”
                     </p>
@@ -85,32 +86,6 @@ export function Problem() {
         </div>
       </div>
 
-      {/* The cost, what goes wrong, and the missing agent. */}
-      <div className="mx-auto max-w-7xl px-5 pb-[18vh] md:px-8">
-        <Reveal className="text-center">
-          <p className="text-[17px] font-semibold text-muted">What it adds up to</p>
-          <p className="text-gradient mt-3 text-[clamp(3.4rem,10vw,9.5rem)] font-semibold leading-[0.95] tracking-[-0.055em]">{yearlyStat[0]}</p>
-          <p className={`mx-auto mt-6 max-w-2xl ${LEAD}`}>{yearlyStat[1]}</p>
-        </Reveal>
-
-        <div className="mt-20 grid gap-5 md:grid-cols-3">
-          {pains.map(([t, b], i) => (
-            <Reveal key={t} delay={i * 0.08} className="card p-8 md:p-10">
-              <span className="text-gradient text-[15px] font-semibold tabular-nums">0{i + 1}</span>
-              <h3 className="mt-16 text-[24px] font-semibold leading-tight tracking-[-0.025em]">{t}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-muted">{b}</p>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal className="mt-[18vh] text-center">
-          <p className={H}>
-            {gap.title.split(' ').slice(0, 2).join(' ')}<br />
-            <span className="text-gradient">{gap.title.split(' ').slice(2).join(' ')}</span>
-          </p>
-          <p className={`mx-auto mt-6 max-w-2xl ${LEAD}`}>{gap.body}</p>
-        </Reveal>
-      </div>
     </section>
   );
 }

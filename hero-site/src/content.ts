@@ -14,7 +14,7 @@ import dots from '@assets/agents/dots.webp';
 export const slides = [
   { id: 'top', label: 'Cover' },
   { id: 'problem', label: 'The problem' },
-  { id: 'whatif', label: 'What if' },
+  { id: 'whatif', label: 'But…' },
   { id: 'meet', label: 'Meet Octo' },
   { id: 'picture', label: 'The whole picture' },
   { id: 'octopus', label: 'Why an octopus' },
@@ -60,7 +60,7 @@ export const tasks = [
 ];
 export const problemBeats = [
   'We deal with each thing [as it comes up.]',
-  'Without anyone helping us see [the whole household picture.]',
+  'Without anyone helping us to see [the whole picture.]',
 ];
 // The quiet worry, said in the household's own words.
 export const worry = {
@@ -82,8 +82,8 @@ export const gap = {
 /* 03 · What if: the three questions that lead to Octo */
 export const whatIfs = [
   'What if we didn’t have to figure it all out [alone?]',
-  'What if someone knew what was going on with [our households?]',
-  'What if they could tell us what to do next, and [help us do it?]',
+  'What if someone had a full picture of [our household?]',
+  'What if they could tell us what to do next,\n[and get it done?]',
 ];
 
 /* 04 · The tunnel: everything a household runs on flies past, and Octo
@@ -110,10 +110,10 @@ export const tunnelLead = 'Everything your household runs on.';
 
 /* 04 · Octo takes over and introduces himself */
 export const selfIntro: { clip: ClipName; line: string; sub?: string }[] = [
-  { clip: 'talk', line: 'Hi. I’m Octo.', sub: 'Your protection companion from ACKO.' },
-  { clip: 'idea', line: 'I understand your household as a whole.', sub: 'Your family, vehicles, money, existing cover and goals.' },
+  { clip: 'talk', line: 'Hi. I’m Octo.', sub: 'Your AI protection companion from ACKO.' },
+  { clip: 'idea', line: 'I understand your household as a whole.', sub: 'Your family, vehicles, money, insurance coverage, and more.' },
   { clip: 'policy', line: 'I tell you what needs attention, and what can wait.' },
-  { clip: 'hug', line: 'When you say go, I get it done.', sub: 'I’m an AI, and nothing happens without your OK.' },
+  { clip: 'hug', line: 'When you say go, I get it done.', sub: 'Nothing happens without your OK.' },
 ];
 
 /* 05 · The whole picture: what Octo understands about a household */
@@ -134,7 +134,7 @@ export const pictureVerdict = [
 export const jobs: { clip: ClipName; n: string; name: string; title: string; body: string; points: string[] }[] = [
   {
     clip: 'policy', n: '01', name: 'Advise', title: 'Knows what you hold, and what you’re missing.',
-    body: 'Reviews the policies your household holds, finds gaps, and says what to continue or change.',
+    body: 'Reads the fine print of every policy your household holds, finds the gaps, and says what to continue or change.',
     points: ['Upload policies, bills and documents', 'Bring a policy from another insurer to check', 'Compare options before you renew', 'Make sense of old LIC policies'],
   },
   {
@@ -150,7 +150,7 @@ export const jobs: { clip: ClipName; n: string; name: string; title: string; bod
   {
     clip: 'peek', n: '04', name: 'Remember', title: 'Keeps track, so you don’t.',
     body: 'Policies, documents and due dates for the whole household, in one place.',
-    points: ['Car insurance renews in 12 days', 'PUCC expires next month', 'Property tax due by 31 March', 'Family health cover renewed in October'],
+    points: ['Car insurance renewal', 'PUCC reminder', 'Property tax', 'Health insurance renewal'],
   },
 ];
 
@@ -195,11 +195,19 @@ export const compare: [string, string, string][] = [
 ];
 export const compareNote = 'Other agents: Grok Bot (xAI), Muse (Meta), Cue (Manus) and Dots (OpenAI), based on public information.';
 
-/* The close */
+/* The close: peace of mind, then the invitation to talk */
 export const close = {
-  title: ['A little more help', 'looking after your household.'],
-  lead: 'A little more peace of mind for you.',
+  peace: ['A little more help looking after everything.', 'A little more peace of mind for you.'],
+  title: ['Say hey', 'to Octo!'],
+  lead: 'Open the ACKO app and tap on the mic icon to start talking!',
 };
+
+/* Side pages, outside the story, reached from the footer. */
+export const sidePages = [
+  { hash: '#why-an-octopus', label: 'Why an octopus?' },
+  { hash: '#why-a-face', label: 'Why give a company a face?' },
+  { hash: '#the-race', label: 'The race: eight weeks against one' },
+] as const;
 
 /* 10 · Where this goes: ACKO’s three goals */
 export const stages: [string, string, string][] = [

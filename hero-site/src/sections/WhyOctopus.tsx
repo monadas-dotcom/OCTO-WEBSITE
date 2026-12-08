@@ -4,10 +4,11 @@ import { H, Kicker, LEAD, Reveal } from '../components/Slide';
 
 // Why an octopus: a household has eight once-a-year things to hold, and an
 // octopus has eight arms. The tasks orbit a glowing 8; then three facts.
-export function WhyOctopus() {
-  const facts = octopusFacts.slice(0, 3);
+// On its own trivia page it shows all six facts.
+export function WhyOctopus({ all = false }: { all?: boolean }) {
+  const facts = all ? octopusFacts : octopusFacts.slice(0, 3);
   return (
-    <section id="octopus" aria-labelledby="octopus-h" className="mx-auto max-w-7xl px-5 py-[18vh] md:px-8">
+    <section id="octopus" aria-labelledby="octopus-h" className="mx-auto max-w-7xl px-5 py-[12vh] md:px-8">
       <Reveal className="text-center">
         <Kicker id="octopus" center />
         <h2 id="octopus-h" className={H}>
@@ -44,7 +45,7 @@ export function WhyOctopus() {
         </motion.div>
       </div>
 
-      <div className="mt-16 grid gap-5 md:grid-cols-3">
+      <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {facts.map(([n, title, , fit], i) => (
           <Reveal key={title} delay={i * 0.08} className="card flex min-h-[320px] flex-col justify-between p-8 md:p-10">
             <span className="text-gradient text-[clamp(4rem,6vw,5.6rem)] font-semibold leading-none tracking-[-0.05em]">{n}</span>

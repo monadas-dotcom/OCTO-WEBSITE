@@ -3,9 +3,8 @@ import { clips } from '../clips';
 import { jobs } from '../content';
 import { H, Kicker, LEAD, Reveal } from '../components/Slide';
 
-// The four jobs as a bento grid: each card is lit around Octo in the costume
-// for that job. Wide and narrow cards alternate, row by row.
-const spans = ['md:col-span-7', 'md:col-span-5', 'md:col-span-5', 'md:col-span-7'];
+// The four jobs, Advise, Act, Advocate and Remember, as four equal cards:
+// none outranks the others. Each is lit around Octo in the costume for that job.
 
 export function Jobs() {
   return (
@@ -18,7 +17,7 @@ export function Jobs() {
         <p className={`mx-auto mt-6 max-w-2xl ${LEAD}`}>Octo advises, acts, advocates and remembers, for everyone in the household. Only with your OK.</p>
       </Reveal>
 
-      <div className="mt-16 grid gap-5 md:grid-cols-12">
+      <div className="mt-16 grid gap-5 md:grid-cols-2">
         {jobs.map((j, i) => (
           <motion.article
             key={j.name}
@@ -26,7 +25,7 @@ export function Jobs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-10%' }}
             transition={{ duration: 0.9, delay: (i % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className={`card group relative flex min-h-[600px] flex-col overflow-hidden p-8 md:p-10 ${spans[i]}`}
+            className="card group relative flex min-h-[560px] flex-col overflow-hidden p-8 md:p-10"
           >
             <div className="relative z-10">
               <p className="text-[17px] font-semibold"><span className="text-gradient">{j.name}</span></p>
