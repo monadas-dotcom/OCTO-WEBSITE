@@ -1,0 +1,7 @@
+node_modules
+dist
+octo-site.zip
+# Licensed font: never committed
+octo-assets/fonts/
+.claude/
+tsconfig.tsbuildinfo
