@@ -13,9 +13,9 @@ export function Jobs() {
       <Reveal className="text-center">
         <Kicker id="jobs" center />
         <h2 id="jobs-h" className={H}>
-          Four jobs.<br /><span className="text-gradient">One assistant.</span>
+          When you say go,<br /><span className="text-gradient">Octo gets it done.</span>
         </h2>
-        <p className={`mx-auto mt-6 max-w-2xl ${LEAD}`}>Octo advises, acts, advocates and remembers, for everyone in the household.</p>
+        <p className={`mx-auto mt-6 max-w-2xl ${LEAD}`}>Octo advises, acts, advocates and remembers, for everyone in the household. Only with your OK.</p>
       </Reveal>
 
       <div className="mt-16 grid gap-5 md:grid-cols-12">

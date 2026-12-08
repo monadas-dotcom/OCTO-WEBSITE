@@ -1,6 +1,7 @@
 // All the words for the Octo intro deck, in one place.
 // Stories come from the parent Octo site (../js/content.js): the problem,
 // the four jobs, the octopus facts, the agent launches and the comparison.
+// Positioning: "Updated positioning" (8 Dec 2026), which drives the story.
 // Product points: ACKO Personal Insurance Agent one-pager (4 Dec 2026).
 // Competitor facts: Octo pitch draft (7 Dec 2026), from public sources.
 import type { ClipName } from './clips';
@@ -12,16 +13,18 @@ import dots from '@assets/agents/dots.webp';
 // The deck's slides, in order. The nav reads these to show where you are.
 export const slides = [
   { id: 'top', label: 'Cover' },
-  { id: 'octopus', label: 'Why an octopus' },
   { id: 'problem', label: 'The problem' },
+  { id: 'whatif', label: 'What if' },
   { id: 'meet', label: 'Meet Octo' },
+  { id: 'picture', label: 'The whole picture' },
+  { id: 'octopus', label: 'Why an octopus' },
   { id: 'jobs', label: 'What he does' },
   { id: 'film', label: 'Octo at work' },
   { id: 'face', label: 'Why a face' },
   { id: 'race', label: 'The race' },
   { id: 'apart', label: 'Where ACKO wins' },
   { id: 'next', label: 'Where this goes' },
-  { id: 'talk', label: 'Say hey' },
+  { id: 'talk', label: 'Peace of mind' },
 ] as const;
 
 /* 02 · Why an octopus: [number, fact, more, why it fits Octo] */
@@ -41,12 +44,29 @@ export const octopusFacts: [string, string, string, string][] = [
 ];
 export const octopusNote = 'Octopus facts from public natural history sources. Numbers vary by species.';
 
-/* 03 · The problem, told one line at a time. Words in [brackets] are set in the serif. */
-export const problemBeats = [
-  'Your [policies,] [vehicle details,] [renewals] and [bills] are scattered across different places.',
-  'Often in language that’s [hard to understand.]',
-  'And when you need help, there’s [no one you know] who can step in.',
+/* 01 · The hero: the problem statement, and nothing else. Octo isn't named
+   until the problem has been told in full. */
+export const hero = {
+  title: 'When it comes to our households, there’s so much we do [on our own.]',
+};
+
+/* 02 · The problem. First the jobs we carry alone, which stack up one by one
+   as you scroll, then one line per screen. Words in [brackets] are gradient. */
+export const tasks = [
+  'Renewing [insurance.]',
+  'Keeping track of [money and investments.]',
+  'Checking in on [our parents’ health.]',
+  'Figuring out what to do when [something goes wrong.]',
 ];
+export const problemBeats = [
+  'We deal with each thing [as it comes up.]',
+  'Without anyone helping us see [the whole household picture.]',
+];
+// The quiet worry, said in the household's own words.
+export const worry = {
+  lead: 'And in the back of our minds, there’s a quiet worry.',
+  quote: 'I hope everything’s in place.',
+};
 export const yearly = ['Health insurance', 'Car insurance', 'Life insurance', 'Property tax', 'PUCC', 'FASTag', 'Health checkup', 'Rent agreement'];
 export const yearlyStat = ['₹50,000 to ₹60,000', 'a year for a typical household, across 8 to 9 once-a-year tasks. Up to ₹1 lakh for some.'];
 export const pains: [string, string][] = [
@@ -59,13 +79,56 @@ export const gap = {
   body: 'A human insurance agent used to know the family, advise them, do the paperwork and chase the insurer. Online, there’s no one to do that.',
 };
 
+/* 03 · What if: the three questions that lead to Octo */
+export const whatIfs = [
+  'What if we didn’t have to figure it all out [alone?]',
+  'What if someone knew what was going on with [our households?]',
+  'What if they could tell us what to do next, and [help us do it?]',
+];
+
+/* 04 · The tunnel: everything a household runs on flies past, and Octo
+   waits at the end. [what, the paper it lives on, what it needs, kind] */
+export const tunnelCards: [string, string, string, 'cover' | 'health' | 'money' | 'vehicle' | 'home'][] = [
+  ['Car insurance', 'Renewal notice', 'Due in 12 days', 'vehicle'],
+  ['Family health cover', 'Policy schedule', 'Renews in October', 'cover'],
+  ['Mum’s blood test', 'Lab report', 'Results are in', 'health'],
+  ['Property tax', 'Municipal bill', 'Due by 31 March', 'home'],
+  ['Mutual funds', 'Monthly statement', 'SIP on the 5th', 'money'],
+  ['PUCC', 'Pollution certificate', 'Expires next month', 'vehicle'],
+  ['Term life', 'Premium reminder', 'Due this quarter', 'cover'],
+  ['Dad’s checkup', 'Annual health check', 'Book a slot', 'health'],
+  ['FASTag', 'Wallet alert', 'Recharge soon', 'vehicle'],
+  ['Electricity', 'Monthly bill', 'Due on the 18th', 'home'],
+  ['Old LIC policy', 'Bond paper', 'What does it cover?', 'cover'],
+  ['Fixed deposit', 'Bank advice', 'Matures in June', 'money'],
+  ['Rent agreement', 'Stamp paper', 'Renew in May', 'home'],
+  ['Bike insurance', 'Expired policy', 'Lapsed', 'vehicle'],
+  ['Claim form', 'Hospital papers', 'Who do I call?', 'health'],
+  ['Income tax', 'Form 16', 'File by July', 'money'],
+];
+export const tunnelLead = 'Everything your household runs on.';
+
 /* 04 · Octo takes over and introduces himself */
 export const selfIntro: { clip: ClipName; line: string; sub?: string }[] = [
-  { clip: 'talk', line: 'Hi. I’m Octo.', sub: 'Mind if I take it from here?' },
-  { clip: 'idea', line: 'I’m your personal assistant, inside the ACKO app.' },
-  { clip: 'policy', line: 'I know your household, keep track of what’s due, and handle each yearly task on time.' },
-  { clip: 'hug', line: 'I’m an AI, and I’ll always tell you so. Nothing happens without your OK.' },
+  { clip: 'talk', line: 'Hi. I’m Octo.', sub: 'Your protection companion from ACKO.' },
+  { clip: 'idea', line: 'I understand your household as a whole.', sub: 'Your family, vehicles, money, existing cover and goals.' },
+  { clip: 'policy', line: 'I tell you what needs attention, and what can wait.' },
+  { clip: 'hug', line: 'When you say go, I get it done.', sub: 'I’m an AI, and nothing happens without your OK.' },
 ];
+
+/* 05 · The whole picture: what Octo understands about a household */
+export const picture: { clip: ClipName; name: string; body: string }[] = [
+  { clip: 'care', name: 'Family', body: 'Who’s in the household, their ages, and your parents’ health cover.' },
+  { clip: 'mechanic', name: 'Vehicles', body: 'Each car and bike, with its insurance, PUCC and FASTag.' },
+  { clip: 'idea', name: 'Money', body: 'Household finances, investments and the yearly bills.' },
+  { clip: 'policy', name: 'Existing cover', body: 'Every policy you hold, from ACKO or another insurer.' },
+  { clip: 'travel', name: 'Goals', body: 'What you’re planning for, so cover keeps up with life.' },
+];
+export const pictureVerdict = [
+  ['Needs attention', 'Car insurance renews in 12 days'],
+  ['Needs attention', 'Your parents’ health cover is below ₹5 lakh'],
+  ['Can wait', 'Property tax is due by 31 March'],
+] as const;
 
 /* 05 · The four jobs */
 export const jobs: { clip: ClipName; n: string; name: string; title: string; body: string; points: string[] }[] = [
@@ -131,6 +194,12 @@ export const compare: [string, string, string][] = [
   ['Language', 'English first', 'Indian English, Hindi, Malayalam, Tamil, Kannada, Hinglish'],
 ];
 export const compareNote = 'Other agents: Grok Bot (xAI), Muse (Meta), Cue (Manus) and Dots (OpenAI), based on public information.';
+
+/* The close */
+export const close = {
+  title: ['A little more help', 'looking after your household.'],
+  lead: 'A little more peace of mind for you.',
+};
 
 /* 10 · Where this goes: ACKO’s three goals */
 export const stages: [string, string, string][] = [

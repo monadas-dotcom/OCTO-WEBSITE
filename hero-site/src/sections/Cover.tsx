@@ -1,12 +1,15 @@
 import { motion } from 'motion/react';
-import { clips } from '../clips';
 import { BlurText } from '../components/BlurText';
+import { hero } from '../content';
 
-// The cover: one question on a black stage. Octo isn't introduced yet; only
-// the top of his head peeks up from the bottom, lit from behind.
+// The hero is the problem statement and nothing else. Octo stays out of
+// sight until the problem has been told in full and the "what if" questions
+// have been asked.
 export function Cover() {
+  const [before, mark] = hero.title.split(/\[|\]/);
+
   return (
-    <section id="top" className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pb-[26vh] pt-24 text-center">
+    <section id="top" aria-labelledby="top-h" className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-24 text-center">
       <div className="aurora" aria-hidden />
 
       <motion.p
@@ -18,36 +21,34 @@ export function Cover() {
         ACKO · ACKATHON 2026
       </motion.p>
 
-      <h1 className="max-w-6xl text-[clamp(3rem,8.6vw,8.4rem)] font-semibold leading-[0.98] tracking-[-0.05em]">
-        <BlurText text="Why would you want an" delay={0.4} />{' '}
+      <h1 id="top-h" className="max-w-6xl text-[clamp(2.8rem,7.6vw,7.4rem)] font-semibold leading-[1] tracking-[-0.05em]">
+        <BlurText text={before.trim()} delay={0.35} step={0.05} />{' '}
         <motion.span
           className="text-gradient inline-block"
           initial={{ opacity: 0, y: '0.3em', filter: 'blur(14px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 1.1, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.1, delay: 1.05, ease: [0.22, 1, 0.36, 1] }}
         >
-          octopus on demand?
+          {mark}
         </motion.span>
       </h1>
 
-      <motion.p
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.4, duration: 0.8 }}
-        className="mt-8 max-w-xl text-[19px] font-medium leading-[1.42] text-muted md:text-[22px]"
-      >
-        Meet Octo, ACKO’s personal assistant for your household’s insurance and yearly bills.
-      </motion.p>
-
-      {/* The top of his head, peeking, lit from behind. */}
+      {/* A quiet cue to keep scrolling. */}
       <motion.div
-        initial={{ y: '70%' }}
-        animate={{ y: '40%' }}
-        transition={{ delay: 1.8, type: 'spring', stiffness: 50, damping: 12 }}
-        className="pointer-events-none absolute bottom-0 left-1/2 h-[min(42vh,70vw)] w-[min(42vh,70vw)] -translate-x-1/2"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2, duration: 1 }}
+        className="absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 text-[13px] font-medium text-muted"
+        aria-hidden
       >
-        <div className="glow inset-[-10%]" />
-        <img src={clips.peek} alt="" className="relative h-full w-full object-contain" />
+        Scroll
+        <span className="relative h-10 w-px overflow-hidden bg-line">
+          <motion.span
+            className="absolute inset-x-0 top-0 h-1/2 bg-ink"
+            animate={{ y: ['-100%', '200%'] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </span>
       </motion.div>
     </section>
   );

@@ -1,60 +1,86 @@
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { useRef, useState } from 'react';
-import { gap, pains, problemBeats, yearly, yearlyStat } from '../content';
-import { H, Kicker, LEAD, Reveal, Rich } from '../components/Slide';
+import { gap, pains, problemBeats, tasks, worry, yearlyStat } from '../content';
+import { H, LEAD, Reveal, Rich } from '../components/Slide';
 
-// Where the yearly tasks float in the first beat: [left %, top %, tilt].
-// They sit in bands above and below the headline, never over it.
-const spots: [number, number, number][] = [
-  [8, 16, -6], [72, 14, 5], [14, 78, 4], [78, 76, -5], [36, 12, 3], [52, 86, -3], [30, 88, -4], [88, 24, 6],
-];
+// The problem, pinned. First the jobs we carry alone stack up one by one,
+// then two lines from the story, then the quiet worry in the household's own
+// words. Then the cost, what goes wrong and the missing agent, as normal
+// scrolling content. Octo is still nowhere to be seen.
+//
+// The pinned part is measured in screens: the task list gets two, every
+// line after it one.
+const LIST = 2;
+const SCREENS = LIST + problemBeats.length + 1;
 
-// The problem, pinned for three screens: one line at a time, with the
-// household's yearly tasks scattered around the first line. Then the cost,
-// what goes wrong, and the missing agent, as normal scrolling content.
 export function Problem() {
   const pin = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: pin, offset: ['start start', 'end end'] });
-  const [beat, setBeat] = useState(0);
-  useMotionValueEvent(scrollYProgress, 'change', (p) => setBeat(Math.min(problemBeats.length - 1, Math.floor(p * problemBeats.length))));
-  const scatter = useTransform(scrollYProgress, [0, 0.33], [0, 1]);
-  // A function transform, so it runs on the main thread like the rest.
-  const chipOpacity = useTransform(scrollYProgress, (p) => Math.max(0, Math.min(1, (0.34 - p) / 0.1)));
+  const [beat, setBeat] = useState(0); // 0 is the task list
+  const [lit, setLit] = useState(1); // how many tasks are showing
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    const screen = p * SCREENS;
+    setLit(Math.min(tasks.length, 1 + Math.floor((screen / LIST) * tasks.length)));
+    setBeat(screen < LIST ? 0 : Math.min(problemBeats.length + 1, 1 + Math.floor(screen - LIST)));
+  });
+  const dots = problemBeats.length + 2;
 
   return (
     <section id="problem" aria-labelledby="problem-h">
-      <h2 id="problem-h" className="sr-only">{problemBeats.join(' ').replace(/[[\]]/g, '')}</h2>
+      <h2 id="problem-h" className="sr-only">
+        {[...tasks, ...problemBeats, worry.lead, `“${worry.quote}”`].join(' ').replace(/[[\]]/g, '')}
+      </h2>
 
-      <div ref={pin} className="relative" style={{ height: `${problemBeats.length * 100}vh` }}>
-        <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden px-5">
-          {/* The scattered yearly tasks drift apart as you scroll. */}
-          <motion.div style={{ opacity: chipOpacity }} className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden>
-            {yearly.map((y, i) => (
-              <Chip key={y} label={y} spot={spots[i]} scatter={scatter} />
-            ))}
-          </motion.div>
-
-          <div className="relative max-w-5xl text-center" aria-hidden>
-            <Kicker id="problem" center />
+      <div ref={pin} className="relative" style={{ height: `${SCREENS * 100}vh` }}>
+        <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden px-5 md:px-8" aria-hidden>
+          <div className="relative w-full max-w-6xl">
             <AnimatePresence mode="wait">
-              <motion.p
+              <motion.div
                 key={beat}
                 initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: -40, filter: 'blur(10px)' }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className={`font-semibold leading-[1.02] tracking-[-0.05em] ${
-                  beat === 1 ? 'text-[clamp(3rem,8.4vw,8rem)]' : 'text-[clamp(2.4rem,6vw,5.6rem)]'
-                }`}
               >
-                <Rich text={problemBeats[beat]} />
-              </motion.p>
+                {beat === 0 ? (
+                  // The jobs, stacking up: each new one arrives, the earlier ones dim.
+                  <div className="space-y-4 md:space-y-6">
+                    {tasks.map((t, i) => (
+                      <motion.p
+                        key={t}
+                        initial={false}
+                        animate={{
+                          opacity: i < lit ? (i === lit - 1 ? 1 : 0.32) : 0,
+                          y: i < lit ? 0 : 24,
+                          filter: i < lit ? 'blur(0px)' : 'blur(8px)',
+                        }}
+                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                        className="text-[clamp(2rem,5.2vw,4.8rem)] font-semibold leading-[1.04] tracking-[-0.045em]"
+                      >
+                        <Rich text={t} />
+                      </motion.p>
+                    ))}
+                  </div>
+                ) : beat <= problemBeats.length ? (
+                  <p className="text-center text-[clamp(2.4rem,6vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
+                    <Rich text={problemBeats[beat - 1]} />
+                  </p>
+                ) : (
+                  <div className="text-center">
+                    <p className={LEAD}>{worry.lead}</p>
+                    <p className="mt-8 text-[clamp(2.8rem,7.6vw,7.4rem)] font-semibold italic leading-[1] tracking-[-0.05em] text-ink/80">
+                      “{worry.quote}”
+                    </p>
+                  </div>
+                )}
+              </motion.div>
             </AnimatePresence>
-            <div className="mt-10 flex justify-center gap-2">
-              {problemBeats.map((_, i) => (
-                <span key={i} className={`h-1 rounded-full transition-all duration-500 ${i === beat ? 'w-8 bg-ink' : 'w-3 bg-ink/20'}`} />
-              ))}
-            </div>
+          </div>
+
+          <div className="absolute bottom-10 left-1/2 flex -translate-x-1/2 gap-2">
+            {Array.from({ length: dots }, (_, i) => (
+              <span key={i} className={`h-1 rounded-full transition-all duration-500 ${i === beat ? 'w-8 bg-ink' : 'w-3 bg-ink/20'}`} />
+            ))}
           </div>
         </div>
       </div>
@@ -83,25 +109,9 @@ export function Problem() {
             <span className="text-gradient">{gap.title.split(' ').slice(2).join(' ')}</span>
           </p>
           <p className={`mx-auto mt-6 max-w-2xl ${LEAD}`}>{gap.body}</p>
-          <p className="mt-12 text-[22px] font-semibold">Someone should step in.</p>
         </Reveal>
       </div>
     </section>
   );
 }
 
-function Chip({ label, spot, scatter }: { label: string; spot: [number, number, number]; scatter: MotionValue<number> }) {
-  const [l, t, r] = spot;
-  const dx = (l - 50) * 1.2;
-  const dy = (t - 50) * 1.2;
-  const x = useTransform(scatter, [0, 1], [0, dx * 4]);
-  const y = useTransform(scatter, [0, 1], [0, dy * 4]);
-  return (
-    <motion.span
-      style={{ left: `${l}%`, top: `${t}%`, rotate: r, x, y }}
-      className="absolute rounded-full border border-line bg-glass px-4 py-2 text-[15px] font-medium text-ink backdrop-blur-md"
-    >
-      {label}
-    </motion.span>
-  );
-}
