@@ -232,7 +232,9 @@ function Paper({ i, card, cam, w, h }: { i: number; card: (typeof tunnelCards)[n
 function Ring({ k, cam }: { k: number; cam: MotionValue<number> }) {
   const SPAN = 1300;
   const z = useTransform(cam, (c) => ((c + k * SPAN) % (7 * SPAN)) - 6 * SPAN + 400);
-  const opacity = useTransform(z, (v) => Math.min(clamp((v + 7000) / 3000), clamp((700 - v) / 500)) * 0.9);
+  // They fade out as the flight ends, so nothing outlines Octo's reveal.
+  const opacity = useTransform([z, cam], ([v, c]: number[]) =>
+    Math.min(clamp((v + 7000) / 3000), clamp((700 - v) / 500)) * 0.9 * clamp((DEPTH - c) / (GAP * 3)));
   return (
     <motion.div
       style={{ z, opacity }}
