@@ -47,7 +47,7 @@ export const octopusNote = 'Octopus facts from public natural history sources. N
 /* 01 · The hero: the problem statement, and nothing else. Octo isn't named
    until the problem has been told in full. */
 export const hero = {
-  title: 'We do so much to look after our households.\nMost of it, [on our own.]',
+  title: 'We do so much to look\nafter our households.\nMost of it, [on our own.]',
 };
 
 /* 02 · The problem. First the jobs we carry alone, which stack up one by one
