@@ -1,16 +1,15 @@
-// Light and dark themes. Dark is the default; the choice is saved, and the
-// class is set by a tiny script in index.html before the page first paints.
+// Light and dark themes. Every visit opens in light (a tiny script in
+// index.html sets it before the page first paints); ⌘D switches for that visit
+// only, so the next launch is light again.
 import { useEffect, useState } from 'react';
 
 export type Theme = 'dark' | 'light';
-const KEY = 'octo-theme';
 
 export const getTheme = (): Theme => (document.documentElement.classList.contains('light') ? 'light' : 'dark');
 
 export function setTheme(t: Theme) {
   const apply = () => {
     document.documentElement.classList.toggle('light', t === 'light');
-    try { localStorage.setItem(KEY, t); } catch { /* private mode */ }
     window.dispatchEvent(new CustomEvent('octo-theme', { detail: t }));
   };
   // Cross-fade where the browser supports view transitions (and motion is welcome).

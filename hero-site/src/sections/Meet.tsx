@@ -4,7 +4,7 @@ import {
 } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { clips } from '../clips';
-import { say, tone } from '../sound';
+import { hush, say, tone } from '../sound';
 import { tunnelCards, tunnelLead } from '../content';
 
 // Octo's entrance, after the 21st.dev "Perspective Tunnel Hero" pattern
@@ -63,12 +63,15 @@ export function Meet() {
     const was = last.current;
     last.current = v;
     if (was < LEAD && v >= LEAD) tone('whoosh');
+    // His hello plays as his screen comes in, every time; scrolling back up
+    // into the tunnel stops it.
     if (was < FLY && v >= FLY) { tone('chime'); say('hi'); }
+    if (was >= FLY - 0.02 && v < FLY - 0.02) hush();
   });
 
   // The opening line fades as the flight starts.
   // "Peace of mind…" opens the section and lifts away as the flight starts.
-  // "Just a tap away!" waits halfway down the tunnel and clears just before
+  // "In your pocket!" waits halfway down the tunnel and clears just before
   // Octo comes out of the dark.
   const leadOpacity = useTransform(p, (v) => clamp((LEAD + 0.03 - v) / 0.04));
   const leadScale = useTransform(p, (v) => 1 + clamp((v - LEAD + 0.02) / 0.05) * 0.25);

@@ -1,7 +1,7 @@
 import { setSound, useSound } from '../sound';
 
-// A small glass switch in the bottom-left corner: sound is off until the
-// visitor turns it on.
+// A small glass switch in the bottom-left corner: sound is on by default, and
+// this turns it off (and the film with it).
 export function SoundToggle() {
   const on = useSound();
   return (

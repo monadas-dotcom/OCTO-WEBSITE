@@ -23,7 +23,7 @@ export const slides = [
   { id: 'face', label: 'Why a face' },
   { id: 'race', label: 'The race' },
   { id: 'apart', label: 'Where ACKO wins' },
-  { id: 'next', label: 'Where this goes' },
+  { id: 'next', label: 'Where Octo is headed' },
   { id: 'talk', label: 'Peace of mind' },
 ] as const;
 
@@ -56,15 +56,14 @@ export const tasks = [
   'Renewing [insurance.]',
   'Keeping track of [money and investments.]',
   'Checking in on [our parents’ health.]',
-  'Figuring out what to do when [something goes wrong.]',
 ];
 export const problemBeats = [
   'We deal with each of these as they come up. [One by one.]',
-  'But there’s no one helping us keep track or see [the whole picture.]',
+  'But there’s no one helping us keep track of everything or see [the whole picture.]',
 ];
 // The quiet worry, said in the household's own words.
 export const worry = {
-  lead: 'So, in the back of our minds, we quietly worry:',
+  lead: 'So, in the back of our minds, we have this worry:',
   quote: 'Did I miss something important?',
 };
 export const yearly = ['Health insurance', 'Car insurance', 'Life insurance', 'Property tax', 'PUCC', 'FASTag', 'Health checkup', 'Rent agreement'];
@@ -79,11 +78,10 @@ export const gap = {
   body: 'A human insurance agent used to know the family, advise them, do the paperwork and chase the insurer. Online, there’s no one to do that.',
 };
 
-/* 03 · What if: the three questions that lead to Octo */
+/* 03 · What if: the two questions that lead to Octo */
 export const whatIfs = [
-  'What if we didn’t have to figure it all out [alone?]',
-  'What if there was someone to give us [a full picture?]',
-  'What if they could also help us [get things done?]',
+  'What if we didn’t have to do it [all alone?]',
+  'What if someone could [do these tasks for us?]',
 ];
 
 /* 04 · The tunnel: everything a household runs on flies past, and Octo
@@ -107,7 +105,7 @@ export const tunnelCards: [string, string, string, 'cover' | 'health' | 'money' 
   ['Income tax', 'Form 16', 'File by July', 'money'],
 ];
 // The first opens the tunnel; the second waits halfway down it, before Octo.
-export const tunnelLead = ['Peace of mind…', 'Just a tap away!'];
+export const tunnelLead = ['Peace of mind…', 'In your pocket!'];
 
 /* 05 · The whole picture: what Octo understands about a household */
 export const picture: { clip: ClipName; name: string; body: string }[] = [
@@ -177,15 +175,15 @@ export const oneWeek = [
   'Built around the ACKO app and Indian households',
 ];
 
-/* 09 · Where ACKO stands apart: [topic, other agents, Octo] */
-// Compared on Octo's four jobs.
-export const compare: [string, string, string][] = [
-  ['Advise', 'General answers, with no view of your policies', 'Reads every policy you hold and points out the gaps'],
-  ['Act', 'Runs tasks for you, with the controls deep in settings', 'Buys and renews cover that fits your budget, only with your OK'],
-  ['Advocate', 'Leaves you to deal with the insurer', 'Drafts the email, finds the right contact and follows up on claims'],
-  ['Remember', 'Memory you can’t open', 'Policies, documents and due dates for the whole household, in one place'],
+/* 09 · Built for your household: Octo's four jobs, one card each. [job, what he does] */
+export const pillarsTitle = 'Built for your household';
+export const pillarsLead = 'Here’s how Octo helps you';
+export const pillars: [string, string][] = [
+  ['Advise', 'Reads the fine print for you, compares your options and helps shape cover around your family.'],
+  ['Act', 'Gets things done faster, from insurance renewals to FASTag recharges. Always with your OK.'],
+  ['Advocate', 'Finds the right person to talk to, and drafts the follow-ups when a claim gets stuck.'],
+  ['Remember', 'Knows your household, from policy renewals to car services, and keeps every date in one place.'],
 ];
-export const compareNote = 'Other agents: Grok Bot (xAI), Muse (Meta), Cue (Manus) and Dots (OpenAI), based on public information.';
 
 /* The close: the invitation to talk. (Peace of mind opens the tunnel.) */
 export const close = {
@@ -200,10 +198,11 @@ export const sidePages = [
   { hash: '#the-race', label: 'The race: eight weeks against one' },
 ] as const;
 
-/* 10 · Where this goes: ACKO’s three goals */
+/* 10 · Where Octo is headed: three stages. [name, when, what it covers] */
+export const stagesTitle = ['Where Octo', 'is headed'];
+export const stagesLead = 'Insurance first. Then the rest of what keeps a household running.';
 export const stages: [string, string, string][] = [
-  ['Protection', 'Today', 'Family health, car and personal insurance: buying, renewing and advising.'],
-  ['Preservation', 'Coming soon', 'Bills, property tax and other once-a-year items, so everything’s handled on time.'],
-  ['Prosperity', 'On the horizon', 'Helping your household’s money go further. First the yearly bills, then savings and investments.'],
+  ['Protection', 'Live now', 'All things insurance, from health and car cover to your vehicle details, renewals and claims.'],
+  ['Preservation', 'In the works', 'Property taxes, recurring payments and the once-a-year bills, handled on time.'],
+  ['Prosperity', 'On the horizon', 'Investments, financial advice and more, so your household’s money goes further.'],
 ];
-export const stagesNote = 'Insurance first. Octo is not an open aggregator and doesn’t send you to other insurers.';

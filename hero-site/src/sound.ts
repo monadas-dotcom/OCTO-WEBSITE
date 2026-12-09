@@ -1,19 +1,42 @@
 // Sound for the deck: soft tones made in the browser, and Octo's hello in
-// his intro (Magnific voiceover, Indian-English voice). Off until the visitor turns it
-// on, because browsers block sound before a click, and nobody likes a page
-// that starts talking by itself.
+// his intro (ElevenLabs, Priya: a warm Indian-English female voice). On by default, with no
+// click needed; the switch in the corner turns it off. Everything tries to
+// play with sound straight away. Some browsers refuse sound until the visitor
+// clicks, taps or presses a key (scrolling doesn't count); there the tones and
+// voice wait for that, and the film plays muted until then (see Film.tsx).
 import { useEffect, useState } from 'react';
 
-let on = false;
+let on = true;
 let ctx: AudioContext | null = null;
-const said = new Set<string>(); // each voice line plays once per visit
+let unlocked = false; // has the page had a click, tap or key press yet?
+
+// Try to start the tone engine straight away. If the browser allows sound
+// without a gesture it runs now; if not it stays suspended until unlock().
+try {
+  ctx = new AudioContext();
+  void ctx.resume().then(() => { if (ctx?.state === 'running') unlocked = true; });
+} catch { /* no Web Audio: tones stay silent */ }
+
+// A click, tap or key press always lets the page make sound: start the tone
+// engine if it isn't running, and tell the film it may unmute.
+function unlock() {
+  if (unlocked) return;
+  unlocked = true;
+  if (on) {
+    ctx ??= new AudioContext();
+    void ctx.resume();
+  }
+  window.dispatchEvent(new Event('octo-unlock'));
+  for (const ev of ['pointerdown', 'keydown', 'touchend'] as const) removeEventListener(ev, unlock, true);
+}
+for (const ev of ['pointerdown', 'keydown', 'touchend'] as const) addEventListener(ev, unlock, true);
 let speaking: HTMLAudioElement | null = null;
 
 export const soundOn = () => on;
 
 export function setSound(next: boolean) {
   on = next;
-  if (on) {
+  if (on && unlocked) {
     ctx ??= new AudioContext();
     void ctx.resume();
     tone('on'); // a small confirmation that sound works
@@ -56,7 +79,9 @@ function note(c: AudioContext, out: AudioNode, freq: number, at: number, peak: n
 }
 
 export function tone(kind: Kind) {
-  if (!ctx || (!on && kind !== 'off')) return;
+  // Only on a running engine: notes queued on a suspended one would all play
+  // at once when it starts.
+  if (!ctx || ctx.state !== 'running' || (!on && kind !== 'off')) return;
   const c = ctx;
   const t = c.currentTime;
   const soft = c.createBiquadFilter();
@@ -104,11 +129,22 @@ export function tone(kind: Kind) {
   }
 }
 
-// Octo's hello, from public/voice/. Plays once per visit.
+// Octo's hello, from public/voice/. Plays each time his screen comes in. If
+// the browser refuses sound before a click, it plays at the first click or key
+// press instead, unless hush() was called (he's left the screen) by then.
+let waiting: string | null = null;
 export function say(line: 'hi') {
-  if (!on || said.has(line)) return;
-  said.add(line);
+  if (!on) return;
   speaking?.pause();
   speaking = new Audio(`${import.meta.env.BASE_URL}voice/${line}.mp3`);
-  void speaking.play().catch(() => said.delete(line));
+  waiting = null;
+  void speaking.play().catch(() => {
+    waiting = line;
+    addEventListener('octo-unlock', () => { if (waiting === line) say(line as 'hi'); }, { once: true });
+  });
+}
+export function hush() {
+  waiting = null;
+  speaking?.pause();
+  speaking = null;
 }

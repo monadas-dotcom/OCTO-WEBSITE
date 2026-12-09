@@ -20,11 +20,14 @@ import doctor from '@assets/character/clips/costume_doctor-health.webp';
 import claims from '@assets/character/clips/costume_claims-advisor.webp';
 import roadside from '@assets/character/clips/costume_roadside-assistance.webp';
 import traveller from '@assets/character/clips/costume_traveller.webp';
+// Cut from the main site's assets/char/clips webm files, looping only the middle part where the prop shows.
+import work from '@assets/character/clips/moment_work.webp';
+import support from '@assets/character/clips/costume_chat-support.webp';
 import still from '@assets/images/octo-still.png';
 import wave from '@assets/images/octo-320.webp';
 
 export const clips = {
   talk, hug, celebrate, idea, cool, peek, music, sleep, care, rain, travel, cozy, gift, camera, discover,
-  policy, mechanic, doctor, claims, roadside, traveller, still, wave,
+  policy, mechanic, doctor, claims, roadside, traveller, work, support, still, wave,
 };
 export type ClipName = keyof typeof clips;

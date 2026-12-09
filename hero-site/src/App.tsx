@@ -10,7 +10,7 @@ import { Face } from './sections/Face';
 // import { Languages } from './sections/Languages'; // hidden for now
 import { Race } from './sections/Race';
 import { Apart } from './sections/Apart';
-// import { Next } from './sections/Next'; // hidden for now
+import { Next } from './sections/Next';
 import { Outro } from './sections/Outro';
 import { useThemeShortcut } from './theme';
 import { SoundToggle } from './components/SoundToggle';
@@ -96,7 +96,7 @@ export default function App() {
         {/* <Jobs /> hidden for now */}
         {/* <Languages /> hidden for now */}
         <Apart />
-        {/* <Next /> hidden for now */}
+        <Next />
         <Outro />
       </main>
       <SoundToggle />

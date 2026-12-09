@@ -107,6 +107,14 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 .aurora.top::before { mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%); }
 @keyframes aurora { from { background-position: 50% 50%, 50% 50%; } to { background-position: 350% 50%, 350% 50%; } }
 
+/* Where ACKO stands apart (Apart.tsx): the pillar cards show sharp stills while they're dealt, and swap to the
+   moving clips only once all four are down. Only on the flat, plain face; never in the curling strips. */
+.deal-clip { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-landed] [data-flat] > div:first-child .deal-clip { display: block; }
+  [data-landed] [data-flat] > div:first-child .deal-still { visibility: hidden; }
+}
+
 /* The theme switch cross-fades through the View Transitions API where it exists. */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.45s; }
 
